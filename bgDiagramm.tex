@@ -1,0 +1,39 @@
+    \documentclass[12pt, a4paper]{article}
+    \usepackage{amsmath}
+    \usepackage[ngerman]{babel}
+    \usepackage{amsthm}
+
+    \begin{document}
+
+    \section*{Aussage}
+    Seien $f \neq 0$, $g\neq 0$ und $b\neq 0$ Größen, die die Linsengleichung 
+    \(\frac{1}{f} = \frac{1}{g} + \frac{1}{b}\)
+    erfüllen. Dann verläuft die Gerade
+    \(e: \quad y = b - \frac{b}{g} x\)
+    durch den Punkt
+    \(F = (f,f)\)
+
+    \section*{Beweis}
+        Aus
+        \begin{align*}\frac{1}{f} &= \frac{1}{g} + \frac{1}{b}\\\Leftrightarrow\quad bg &= fb + fg \\\Leftrightarrow\quad bg - fb &= fg \\\Leftrightarrow\quad b(g-f) &= fg \\\Leftrightarrow\quad b &= \frac{fg}{g-f} \end{align*}
+        Setzen wir dies in $e$ ein, kommt man auf
+        \[y = \frac{gf}{g-f} - \frac{\frac{gf}{g-f}}{g}x\]
+
+
+        Um zu überprüfen, ob $F$ auf $e$ liegt, setzen wir $F = (f,f)$ ein.
+        \[f = \frac{gf}{g-f} - \frac{\frac{gf}{g-f}}{g}f\]
+        Lösen wir den Doppelbruch auf, ergibt sich
+        \begin{align*}
+        f &= \frac{gf}{g-f} - \frac{f}{g-f}f \\
+        \Leftrightarrow\quad
+        f &= \frac{f(g-f)}{g-f} \\
+        \Leftrightarrow\quad
+        f &= f
+        \end{align*}
+
+        \section*{Fazit}
+        Aus dieser wahren Aussage lässt sich schließen, dass sich alle Geraden von $G=(g,0)$ nach $B = (0,b)$, mit einem konstanten $f$, wobei $f$, $g$ und $b$ die Linsengleichung erfüllen, im Punkt $F$ schneiden.
+        Daher kann man so, durch das Konstruieren einer Gerade von $G=(g,0)$ durch $F = (f,f)$, $B = (0,b)$ bestimmen.
+        \qed
+
+    \end{document}
