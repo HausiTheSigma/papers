@@ -2,6 +2,7 @@
     \usepackage{amsmath}
     \usepackage[ngerman]{babel}
     \usepackage{amsthm}
+    \usepackage{tikz}
 
     \begin{document}
 
@@ -12,26 +13,62 @@
     \(e: \quad y = b - \frac{b}{g} x\)
     durch den Punkt
     \(F = (f,f)\)
+    \begin{figure}[h] 
+            \centering 
+            \begin{tikzpicture}[scale=1] 
+                % Achsen 
+                \draw[->] (-1,0) -- (8,0) node[right] {$x$}; 
+                \draw[->] (0,-1) -- (0,8) node[above] {$y$}; 
+                \draw[gray, dashed] (0, 0) -- (7,7);
+                % Beispielpunkte 
+                \coordinate (G) at (4,0); 
+                \coordinate (B) at (0,4); 
+                \coordinate (F) at (2,2); 
+                \coordinate (G1) at (6,0);
+                \coordinate (B1) at (0,3);
+                \coordinate (G2) at (3,0);
+                \coordinate (B2) at (0,6);
+                % Gerade GB 
+                \draw[blue,thick] (G) -- (B); 
+                \draw[red,thick] (G1) -- (B1);
+                \draw[green!60!black,thick] (G2) -- (B2);
+                % Punkte 
+                \fill (G) circle (2pt); 
+                \fill (B) circle (2pt); 
+                \fill (F) circle (2pt); 
+                % Beschriftungen 
+                \node[below] at (G) {$G=(g,0)$}; 
+                \node[left] at (B) {$B=(0,b)$}; 
+                \node[above right] at (F) {$F=(f,f)$}; 
+                \node[below left] at (0, 0) {$0$};
+            \end{tikzpicture} 
+            \caption{Mehrere Geraden \(e\), deren Parameter \(g\), \(b\) und \(f\) die Linsengleichung erfüllen. Alle Geraden schneiden sich im Punkt \(F=(f,f)\) auf der ersten Winkelhalbierenden.}
+            \end{figure}
 
     \section*{Beweis}
         Aus
         \begin{align*}\frac{1}{f} &= \frac{1}{g} + \frac{1}{b}\\\Leftrightarrow\quad bg &= fb + fg \\\Leftrightarrow\quad bg - fb &= fg \\\Leftrightarrow\quad b(g-f) &= fg \\\Leftrightarrow\quad b &= \frac{fg}{g-f} \end{align*}
         Setzen wir dies in $e$ ein, kommt man auf
         \[y = \frac{gf}{g-f} - \frac{\frac{gf}{g-f}}{g}x\]
+        
+        
 
-
-        Um zu überprüfen, ob $F$ auf $e$ liegt, setzen wir $F = (f,f)$ ein.
+        Um zu überprüfen, ob $F$ auf $e$ liegt, setzen wir $x = f$ und $y = f$ ein.
         \[f = \frac{gf}{g-f} - \frac{\frac{gf}{g-f}}{g}f\]
         Lösen wir den Doppelbruch auf, ergibt sich
         \begin{align*}
         f &= \frac{gf}{g-f} - \frac{f}{g-f}f \\
+        \Leftrightarrow\quad
+        f &= \frac{gf}{g-f} - \frac{f^2}{g-f} \\
+        \Leftrightarrow\quad
+        f &= \frac{gf-f^2}{g-f} \\
         \Leftrightarrow\quad
         f &= \frac{f(g-f)}{g-f} \\
         \Leftrightarrow\quad
         f &= f
         \end{align*}
 
-        \section*{Fazit}
+    \section*{Fazit}
         Aus dieser wahren Aussage lässt sich schließen, dass sich alle Geraden von $G=(g,0)$ nach $B = (0,b)$, mit einem konstanten $f$, wobei $f$, $g$ und $b$ die Linsengleichung erfüllen, im Punkt $F$ schneiden.
         Daher kann man so, durch das Konstruieren einer Gerade von $G=(g,0)$ durch $F = (f,f)$, $B = (0,b)$ bestimmen.
         \qed
